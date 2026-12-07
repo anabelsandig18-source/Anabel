@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anz Online Shopping System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>🛍 Anz SHOP</h1>
+    <p>Anz Online Shopping System</p>
+</header>
+
+<!-- LOGIN -->
+<section id="loginSection" class="auth">
+
+    <h2>Login Account</h2>
+
+    <input type="text"
+        id="loginUsername"
+        placeholder="Enter Username">
+
+    <input type="password"
+        id="loginPassword"
+        placeholder="Enter Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p id="loginMessage"></p>
+
+    <p>
+        Don't have an account?
+        <a href="#" onclick="showRegister(); return false;">
+            Register Here
+        </a>
+    </p>
+
+</section>
+
+<!-- REGISTER -->
+<section id="registerSection" class="auth hidden">
+
+    <h2>Create Account</h2>
+
+    <input type="text"
+        id="newUsername"
+        placeholder="Create Username">
+
+    <input type="password"
+        id="newPassword"
+        placeholder="Create Password">
+
+    <input type="password"
+        id="confirmPassword"
+        placeholder="Confirm Password">
+
+    <button onclick="register()">REGISTER</button>
+
+    <p id="registerMessage"></p>
+
+    <p>
+        Already have an account?
+        <a href="#" onclick="showLogin(); return false;">
+            Login Here
+        </a>
+    </p>
+
+</section>
+
+<!-- MAIN SHOP -->
+<main id="shopSection" class="hidden">
+
+    <!-- NAVIGATION -->
+    <nav>
+        <button onclick="showPage('home')">
+            Home
+        </button>
+
+        <button onclick="showPage('products')">
+            Products
+        </button>
+
+        <button onclick="showPage('cart')">
+            Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <button onclick="showPage('orders')">
+            Orders
+        </button>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="homePage">
+
+        <div class="banner">
+            <h2>WELCOME TO MY SHOP!</h2>
+
+            <p>Everything you need in one place.</p>
+
+            <button onclick="showPage('products')">
+                SHOP NOW
+            </button>
+        </div>
+
+        <div class="welcome">
+            <h2>Why Shop With Us?</h2>
+
+            <p>✔ Affordable Products</p>
+            <p>✔ Easy Shopping</p>
+            <p>✔ Convenient Ordering</p>
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section id="productsPage" class="hidden">
+
+        <h2>OUR PRODUCTS</h2>
+
+        <input type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            oninput="displayProducts()">
+
+        <!-- PRODUCT PHOTOS WILL APPEAR HERE -->
+        <div id="productList" class="products"></div>
+
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cartPage" class="hidden">
+
+        <h2>MY SHOPPING CART</h2>
+
+        <div id="cartItems"></div>
+
+        <h3>
+            Total: ₱<span id="totalPrice">0.00</span>
+        </h3>
+
+        <button onclick="checkout()">
+            PLACE ORDER
+        </button>
+
+    </section>
+
+    <!-- ORDERS PAGE -->
+    <section id="ordersPage" class="hidden">
+
+        <h2>MY ORDERS</h2>
+
+        <div id="orderHistory"></div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Anz SHOP</p>
+    <p>Anz Online Shopping System</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
